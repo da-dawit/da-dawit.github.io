@@ -401,7 +401,6 @@
       if (p.keep) el('circle', { r: 11, fill: 'none', stroke: '#15171a', 'stroke-width': 1.2, class: 'pdpm-keep' }, g);
       return { g, keep: p.keep };
     });
-    txt(s, LX0, LY1 + 58, 'Nine are dominated: a slower clock never helps fixed cycles.', { class: 'ref' });
     // right: the two ratios divided by the plan, on one axis
     const RX0 = 420, RX1 = 730, EMIN = 0.85, EMAX = 1.2;
     const rx = (e) => RX0 + (RX1 - RX0) * (e - EMIN) / (EMAX - EMIN);

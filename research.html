@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="assets/css/style.css?v=202611260100">
   <script src="assets/js/main.js?v=202611020200" defer></script>
   <script src="assets/js/pdpm-data.js?v=202611140100" defer></script>
-  <script src="assets/js/pdpm.js?v=202611160300" defer></script>
+  <script src="assets/js/pdpm.js?v=202611290100" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -401,9 +401,8 @@
         <div class="project__body reveal">
           <h4 class="project__h project__h--first">At ICCD 2026</h4>
           <p>PDPM appears in the ICCD 2026 proceedings on pages 396–405. On November 16, I gave the first talk of its session and presented the poster at board 3C-L1.</p>
-          <figure class="fig fig--center" style="--maxw: 640px"><a href="assets/figures/pdpm/iccd/talk-slide1.jpg" target="_blank" rel="noopener"><img src="assets/figures/pdpm/iccd/talk-slide1.jpg" width="1600" height="900" loading="lazy" alt="The title slide of the PDPM talk at ICCD 2026"></a><figcaption>The title slide of my talk.</figcaption></figure>
-          <figure class="fig fig-pair" style="--cols: 1.333fr .75fr .75fr"><a href="assets/figures/pdpm/iccd/poster-session.jpg" target="_blank" rel="noopener"><img src="assets/figures/pdpm/iccd/poster-session.jpg" width="1600" height="1200" loading="lazy" alt="Attendees at the ICCD 2026 poster session, with the PDPM poster on the right"></a><a href="assets/figures/pdpm/iccd/badge.jpg" target="_blank" rel="noopener"><img src="assets/figures/pdpm/iccd/badge.jpg" width="1200" height="1600" loading="lazy" alt="ICCD 2026 conference badge reading Dawit Chun, Taejae University"></a><a href="assets/figures/pdpm/iccd/poster.jpg" target="_blank" rel="noopener"><img src="assets/figures/pdpm/iccd/poster.jpg" width="1200" height="1600" loading="lazy" alt="The PDPM poster on its stand at board 3C-L1"></a><figcaption>The poster session, with PDPM on the right at board 3C-L1; my conference badge; and the poster.</figcaption></figure>
-          <div class="stream__links"><a class="pill-link" href="https://drive.google.com/drive/folders/1b41Y4xA0lQt1TYMEMCvf4VwZonDLOFns?usp=sharing" target="_blank" rel="noopener">Paper, slides and poster (Google Drive)</a></div>
+          <figure class="fig fig--center" style="--maxw: 640px"><a href="assets/figures/pdpm/iccd/talk-slide1.jpg" target="_blank" rel="noopener"><img src="assets/figures/pdpm/iccd/talk-slide1.jpg" width="1600" height="900" loading="lazy" alt="The title slide of the PDPM talk at ICCD 2026"></a></figure>
+          <figure class="fig fig-pair" style="--cols: 1.333fr .75fr .75fr"><a href="assets/figures/pdpm/iccd/poster-session.jpg" target="_blank" rel="noopener"><img src="assets/figures/pdpm/iccd/poster-session.jpg" width="1600" height="1200" loading="lazy" alt="Attendees at the ICCD 2026 poster session, with the PDPM poster on the right"></a><a href="assets/figures/pdpm/iccd/badge.jpg" target="_blank" rel="noopener"><img src="assets/figures/pdpm/iccd/badge.jpg" width="1200" height="1600" loading="lazy" alt="ICCD 2026 conference badge reading Dawit Chun, Taejae University"></a><a href="assets/figures/pdpm/iccd/poster.jpg" target="_blank" rel="noopener"><img src="assets/figures/pdpm/iccd/poster.jpg" width="1200" height="1600" loading="lazy" alt="The PDPM poster on its stand at board 3C-L1"></a></figure>
 
           <h4 class="project__h">The problem</h4>
           <p>Execution time is instruction count × cycles per instruction ÷ clock, and pipeline depth pulls the last two in opposite directions. A deeper pipeline has shorter stages and a faster clock, but in a small core with no branch predictor every taken branch flushes the instructions behind it, and the flush grows with depth. Branch-light code wants seven stages and branch-heavy code wants three. Chips have shipped with anywhere from 2 to 31 stages, and Hartstein and Puzak showed in 2002 that the best depth depends on the workload, yet every one of those chips fixes its depth at design time.</p>
