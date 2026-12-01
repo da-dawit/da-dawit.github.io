@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thoughts after GEB | Dawit Chun</title>
+  <meta name="description" content="Dawit Chun’s discussion posts and replies on Douglas Hofstadter’s Gödel, Escher, Bach (spring 2026): limits and meta-AI, the MU puzzle, truth and isomorphism, recursion, and proof, with the original figures.">
+  <link rel="canonical" href="https://da-dawit.github.io/geb.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Dawit Chun">
+  <meta property="og:title" content="Thoughts after GEB | Dawit Chun">
+  <meta property="og:description" content="Dawit Chun’s discussion posts and replies on Douglas Hofstadter’s Gödel, Escher, Bach (spring 2026): limits and meta-AI, the MU puzzle, truth and isomorphism, recursion, and proof, with the original figures.">
+  <meta property="og:url" content="https://da-dawit.github.io/geb.html">
+  <meta property="og:image" content="https://da-dawit.github.io/assets/figures/geb/ch56-fig1-system1.jpg">
+  <meta property="og:image:alt" content="Hand-drawn diagram of minds making recursive isomorphisms of Truth">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/style.css?v=202611260100">
+  <link rel="stylesheet" href="assets/css/geb.css?v=202612020100">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" defer></script>
+  <script src="assets/js/main.js?v=202611020200" defer></script>
+  <script src="assets/js/geb.js?v=202612020100" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">Dawit Chun</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="research.html">Research</a></li>
+          <li><a class="nav__link" href="publications.html">Publications</a></li>
+          <li><a class="nav__link" href="honors.html">Honors</a></li>
+          <li><a class="nav__link" href="teaching.html">Teaching &amp; Service</a></li>
+          <li><a class="nav__link" href="journey.html">About</a></li>
+          <li><a class="nav__link nav__link--btn" href="story.html">My Story</a></li>
+          <li><a class="nav__link nav__link--cv" href="assets/CV_DawitChun.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="geb">
+    <div class="book" id="book">
+
+    <article class="leaf leaf--cover is-current" id="cover" aria-labelledby="cover-title">
+      <p class="cover__kicker">Gödel, Escher, Bach</p>
+      <h1 class="cover__title" id="cover-title" tabindex="-1">Thoughts after GEB</h1>
+      <p class="cover__author">Dawit Chun</p>
+      <p class="cover__meta">Discussion posts and replies, February to March 2026</p>
+      <div class="cover__note">
+        <p>In spring 2026 I read Douglas Hofstadter’s <em>Gödel, Escher, Bach</em> in an Artificial Intelligence course at Pace University in New York. For each discussion I wrote a post on the chapters and replied to classmates.</p>
+        <p>These are my posts and replies as I posted them, with their figures. Classmates’ names are left out.</p>
+      </div>
+      <p class="cover__actions"><a class="cover__btn" href="#intro">Start reading <span aria-hidden="true">→</span></a><a class="cover__link" href="#contents">Contents</a></p>
+      <p class="cover__hint">Turn the pages with the arrows below, the ← and → keys, or a swipe.</p>
+    </article>
+
+    <article class="leaf leaf--contents" id="contents" aria-labelledby="contents-title">
+      <header class="leaf__head"><span>Thoughts after GEB</span><span>Contents</span></header>
+      <h2 class="leaf__title" id="contents-title" tabindex="-1">Contents</h2>
+      <ol class="toc">
+        <li class="toc__part">
+          <p class="toc__name">Introduction</p>
+          <p class="toc__chapters">A Musico-Logical Offering</p>
+          <ol>
+            <li><a href="#intro"><span class="toc__kind">Post</span><span class="toc__title">Limits, Infinity, and Beyond? Why We Need Meta-AI</span><span class="toc__page">3</span></a></li>
+            <li><a href="#intro-reply"><span class="toc__kind">Reply</span><span class="toc__title">On Bach, reproducibility, and competing isomorphisms</span><span class="toc__page">4</span></a></li>
+          </ol>
+        </li>
+        <li class="toc__part">
+          <p class="toc__name">Chapters I and II</p>
+          <p class="toc__chapters">The MU-puzzle · Meaning and Form in Mathematics</p>
+          <ol>
+            <li><a href="#ch1-2"><span class="toc__kind">Post</span><span class="toc__title">Are You Intelligent?</span><span class="toc__page">5</span></a></li>
+            <li><a href="#ch1-2-reply"><span class="toc__kind">Reply</span><span class="toc__title">On unwinnability and over-projection</span><span class="toc__page">6</span></a></li>
+          </ol>
+        </li>
+        <li class="toc__part">
+          <p class="toc__name">Chapters III and IV</p>
+          <p class="toc__chapters">Figure and Ground · Consistency, Completeness, and Geometry</p>
+          <ol>
+            <li><a href="#ch3-4"><span class="toc__kind">Post</span><span class="toc__title">What is truth, and can we approach it without our own assumptions killing it?</span><span class="toc__page">7</span></a></li>
+            <li><a href="#ch3-4-reply"><span class="toc__kind">Reply</span><span class="toc__title">Does meaning originate purely outside the system?</span><span class="toc__page">8</span></a></li>
+          </ol>
+        </li>
+        <li class="toc__part">
+          <p class="toc__name">Chapters V and VI</p>
+          <p class="toc__chapters">Recursive Structures and Processes · The Location of Meaning</p>
+          <ol>
+            <li><a href="#ch5-6"><span class="toc__kind">Post</span><span class="toc__title">Whether You Are Intelligent or Not, You Are Not Right Nor Wrong — I Don’t Know.</span><span class="toc__page">9</span></a></li>
+            <li><a href="#ch5-6-reply"><span class="toc__kind">Reply</span><span class="toc__title">Recursion as principle, and Hofstadter’s law</span><span class="toc__page">10</span></a></li>
+            <li><a href="#ch5-6-follow-up"><span class="toc__kind">Follow-up</span><span class="toc__title">Clarifying what I mean by Truth</span><span class="toc__page">11</span></a></li>
+          </ol>
+        </li>
+        <li class="toc__part">
+          <p class="toc__name">Chapters VII and VIII</p>
+          <p class="toc__chapters">The Propositional Calculus · Typographical Number Theory</p>
+          <ol>
+            <li><a href="#ch7-8"><span class="toc__kind">Post</span><span class="toc__title">Intelligence as a dangerous accelerator, and the nature of proof</span><span class="toc__page">12</span></a></li>
+            <li><a href="#ch7-8-reply"><span class="toc__kind">Reply</span><span class="toc__title">Achilles, the Tortoise, and whether we are Chinese Rooms</span><span class="toc__page">13</span></a></li>
+          </ol>
+        </li>
+        <li class="toc__part">
+          <ol>
+            <li><a href="#end"><span class="toc__kind">Notes</span><span class="toc__title">About these pages</span><span class="toc__page">14</span></a></li>
+          </ol>
+        </li>
+      </ol>
+      <footer class="leaf__folio">2</footer>
+    </article>
+
+    <article class="leaf" id="intro" aria-labelledby="intro-title">
+      <header class="leaf__head"><span>Thoughts after GEB</span><span>Introduction</span></header>
+      <p class="leaf__kind">Post</p>
+      <h2 class="leaf__title" id="intro-title" tabindex="-1">Limits, Infinity, and Beyond? Why We Need Meta-AI <span>(not the facebook one)</span></h2>
+      <p class="leaf__date"><time datetime="2026-02-04">February 4, 2026</time></p>
+      <div class="leaf__body">
+      <p>Artificial intelligence is increasingly asked to reason, decide, evaluate, innovate, and even critique its own reasoning, as Turing listed. At this point, AI is more of a formal system. Similarly, when mathematics started to see flaws, strange loops and patterns, and even “no axiomatic system whatsoever could produce truths” emerging, the result was the development of <em>meta-mathematics</em>.</p>
+      <p>This raises a question: Should AI research develop a theory of meta-AI, similar to meta-math, rather than attempting to suppress self-reference, paradox, and infinity through “rule systems?”</p>
+      <p>Well, I argue <strong>yes.</strong> I believe all the infinity, all the complexities, and the so-called “black box” ambiguity are the beauty of math, logic, and AI.</p>
+      <p>First, the cleanest way mathematics handles infinity is approaching through limits. Formally, a limits never requires arrival. For a function, \(\boldsymbol{f : \mathbb{R} \to \mathbb{R}}\) <em>we</em> define: \[\lim_{x \to a} f(x) \;=\; L\] to mean that for every \(\varepsilon &gt; 0\), there exists a \(\delta &gt; 0\) such that \[0 &lt; |x - a| &lt; \delta \;\Longrightarrow\; |f(x) - L| &lt; \varepsilon .\]</p>
+      <p>Infinity is accessed through arbitrary approximation under finite control. AI systems are comparable in a way, they are minimizing the “margin of error” from a random point to a target point. One caveat is that AI reasoning is also structurally asymptotic: it improves without exhausting the space of truths.</p>
+      <figure class="fig" style="--w: 80%">
+        <img src="assets/figures/geb/intro-fig1-infinity-sketch.png" width="1041" height="757" alt="Hand sketch of infinity and strange loops" loading="lazy" decoding="async">
+        <figcaption>Figure 1. My sketch of infinity and strange loops, the definition of limits. R is the set of all unique sets, which can hold in itself, argued by Russell. R\('\) and etc. are the subsets.</figcaption>
+      </figure>
+      <p>As in Figure 1, I like to see this process, as reducing the error (under discrete steps) from a larger real-scale infinity into the smallest subset of infinity—that is, relatively and extremely trivial, small “scale” compared to the initial set of infinity (I say scale inside infinite sets, because elements’ amount can not be compared). In AI, too, out of all the possible outcomes, through backpropagation, it is reducing down all the probable “space” into a vector set or two. However, these infinite architectures on finite data, are expected to reason over open-ended semantic spaces. This expectation of AI getting a final, complete truth is impossible. In easier terms, simply waiting for AI to arrive at a last stop, with the development of “smarter” models, is unjustifiable as a limit.</p>
+      <p>Continuity adds on. A function is continuous at a point \(a\) if and only if, \[\lim_{x \to a} f(x) = f(a).\]</p>
+      <p>Continuity guarantees local predictability, how small changes in input produce small changes in output. But this concept is rather fragile; once a system becomes expressive enough to reference its own state, discontinuities may appear. In self-referential AI systems, the evaluation function really depends on the global internal state, not a local one. This breaks the presumption of continuity; the system’s behavior can no longer be inferred solely from nearby states. Thus, meta-AI must recognize this event, specifically in approach behavior.</p>
+      <p>Infinity is where it becomes more complicated. <strong>Potential infinity</strong> is in processes of limits, sequences, and <em>iterative</em> approximation. <strong>Actual infinity</strong> is a completed infinite set.</p>
+      <p>Cantor (\(A \cong A \cup \{x\}\)) says an infinite structure can contain a proper copy of itself, as “self-swallowing.” As in the terms of DNN models, they also seem to collapse the distinction between “reasoning” and “reasoning about reasoning.” Thus, rule-based hierarchies cannot be strictly layered.</p>
+      <p>Furthermore, with all these phenomena happening in the backbone of AI, it will definitely encounter self-reference. Gödel showed that once arithmetic can encode its own syntax, there exist true statements that are unprovable within the system. AI systems already <strong>satisfy</strong> the preconditions of incompleteness. Meta-AI is therefore necessary to study these inherent limits, rather than attempting to eliminate them through additional rules.</p>
+      <p>Finally, I argue that paradoxes in formal systems can be understood as the absence of a fixed point rather than mere logical inconsistency. Paradoxes of a paradox, thus an infinite number of runs on a finite number of states, create an oscillation of thoughts in logic. This shows that non-convergence is a legitimate mathematical outcome. <strong>Even so, the biggest takeaway from the reading for me is:</strong> <em>what appears as a paradox at the logical level manifests as oscillation at the dynamical level —</em> is the most important reason we need meta-AI, as new interesting and unpredictable patterns may just appear.</p>
+      <p>Just a few words before I end, I love infinity—whether it be the upper and lower infinities from Bach’s canons (ups and downs from a hierarchical system lead you back to where you were, as in octaves in key modulations); the closed and open infinite cycles from Escher’s painting “Ascending and Descending”; and Godel’s paradox of paradox. However, I do admit, structures like <em>Principia of Mathematica</em> are necessary to build something up and let us explore different areas. We can’t just be arguing about whether \(1 + 1\) is \(2\) all the time.</p>
+      <p><strong>References:</strong> our GEB book</p>
+      </div>
+      <footer class="leaf__folio">3</footer>
+    </article>
+    <article class="leaf" id="intro-reply" aria-labelledby="intro-reply-title">
+      <header class="leaf__head"><span>Thoughts after GEB</span><span>Introduction</span></header>
+      <p class="leaf__kind">Reply to a classmate</p>
+      <h2 class="leaf__title" id="intro-reply-title" tabindex="-1">On Bach, reproducibility, and competing isomorphisms</h2>
+      <p class="leaf__date"><time datetime="2026-02-04">February 4, 2026</time></p>
+      <div class="leaf__body">
+      <p>Hello, first of all, I liked how you connected Bach’s techniques to ideas like data manipulation—especially for inversion, intensification, etc. as operations on “musical data.” I do also agree that Bach’s canons and fugues somewhat anticipate computational thinking in how a single theme can be transformed. The “puzzle” Bach mentions while composing his Musical Offering seems to remind me of cybersecurity and how to encode a “secret” meaning or message.</p>
+      <p>That said, I’m curious how far you think this analogy can go. When you say Bach’s music introduces “levels of reproducibility to functions and data,” do you see this as a structural similarity or a more conceptual one? In programming, reproducibility <em>often</em> means determinism. But in Bach, even when the theme is the same, its meaning changes depending on the harmonic context or even the listener’s perception itself. Does that suggest a limit to this analogy, or does it point to a more deeper idea of computation where context could be another form of vector in part of the function?</p>
+      <p>I was also interested in your mention of isomorphism. You’re right that isomorphism is information-preserving, but rather I know it as a structure that is preserved <em>with respect to certain relations.</em> In Bach’s canons, if different aspects are broken in different transformations and going against each other, does that mean we’re dealing with multiple, competing isomorphisms?</p>
+      <p>Finally, the idea that “one single theme is played against itself” as the definitions of canons seemed important for me. Do you think his work is something closer to self-referential systems—in which the music is commenting on itself? Were there any paradoxes while listening to his songs?</p>
+      <p>But really nice to hear your thoughts, I learned a lot!</p>
+      </div>
+      <footer class="leaf__folio">4</footer>
+    </article>
+    <article class="leaf" id="ch1-2" aria-labelledby="ch1-2-title">
+      <header class="leaf__head"><span>Thoughts after GEB</span><span>Chapters I–II</span></header>
+      <p class="leaf__kind">Post</p>
+      <h2 class="leaf__title" id="ch1-2-title" tabindex="-1">Are You Intelligent?</h2>
+      <p class="leaf__date"><time datetime="2026-02-11">February 11, 2026</time></p>
+      <div class="leaf__body">
+      <p>Hofstader starts off the first two chapters with symbol manipulation and formal systems. He gives formal systems with axioms, rules of production, theorems, and decision procedures. For the MU problem, he shows how strings can be generated mechanically, blindly, and indefinitely. The main insight is the gap between mechanics and “realization.”</p>
+      <p>A formal system, as he defines it, has axioms (“strings taken as free, given truths”), rules that produce further strings, and therefore a set of theorems: strings reachable by legal derivations. A decision procedure can systematically enumerate theorems, but meaning only appears when we introduce isomorphisms. Thus, if there is a mapping between the internal strings and some external domain. That mapping may be meaningful or completely <em>useless.</em> If it aligns with grammar, arithmetic, or some conceptual structure that a mind can internalize, it becomes powerful. If not, it is just noise.</p>
+      <p>In this system, I argue that intelligence navigates the topographic problem between axiom and meaning, and therefore between enumeration and generalization.</p>
+      <p>Take the MU puzzle. One can try to derive MU from MI by listing all the possible strings generated. That is, in principle, a decision procedure. Keep applying these rules, see what emerges. If MU never appears, perhaps conclude it is impossible. But that process is blind. Why not ask, as intelligent beings, <strong>what the system preserves? What are the patterns, and will you be able to define and generalize these?</strong></p>
+      <p>Let \(n\) be the number of I’s in a string. In the modulo perspective, Rule 1 doesn’t change \(n\). Rule 3 subtracts three I’s, which is exactly the same. \[n - 3 \equiv n \ (\mathrm{mod}\ 3), \quad\text{as}\quad (n-3) - n \mid 3 .\]</p>
+      <p>Rule 4 does not affect Is. Rule 2 doubles them. But doubling toggles between \(1\) and \(2\) (mod 3), but never reaches <em>\(0\) mod \(3\).</em> Starting from MI, where \(n = 1\), the remainder modulo 3 can never become \(0\). MU contains zero I’s, and \(0\) is divisible by \(3\). Thus, this is impossible (forbidding MU).</p>
+      <p>This shift from enumerating strings to identifying an invariant is where I believe intelligence appears. Instead of wandering around, you ask what the system can not do and see its given patterns through symbolic analysis. Intelligence is awareness of boundaries.</p>
+      <p>Here, one might say, is it then also giving up and knowing the boundaries, as anyone would be frustrated to count everything. But giving up is different from recognizing constraints. To see conserved quantity across infinite derivations is to compress an unbounded search into a single abstraction. Again, that compression — recognizing pattern across sequences — is the kind of move I call intelligence. Maybe this is a reason why IQ tests were developed.</p>
+      <p>But this is just a single part. The p-q system pushes this further. At first, strings like “<code>--p--q----</code>” are just formal constructions. Later, we discover that \(p\) corresponds to “\(+\)” and \(q\) to “\(=\)”, and suddenly the string encodes something like \(1 + 1 = 2\)—as isomorphs to addition. However, once we see \(p\) as plus, we are tempted to project the full semantic domain of arithmetic back into the formal grammar. We might write something like “<code>--p--p--p-q-------</code>”, reasoning informally that three additions should correspond to a larger sum. Yet the formal rules of the p–q system do not permit arbitrary concatenation of \(p\)’s. So this gives a question, <strong>is pattern recognition only a factor of intelligence?</strong></p>
+      <p>Similarly, we all have learned substitution and its errors. A student replaces a variable with an expression and unconsciously imports properties from the new domain into the original one. For example, substituting \(x = \sqrt{y}\) into an equation and forgetting that \(\sqrt{y} \geq 0\), thereby altering the solution set. With these two examples, it seems to show that intelligent beings not only understand 2 systems that correspond, but where that correspondence stops as well.</p>
+      <p>Okay from here: <strong>you also can’t generalize and recognize patterns (that are legal) for all infinite cases, what do you do?</strong></p>
+      <p>As Hofstadter takes the example of Euclid’s proof that are infinitely many primes, given \(P = N! + 1\), it reminds me back to Godel. When there are infinite amount of possibilities, but a finite rule or system, it oscillates without a definite answer. Yes, proofs proceed through discrete logical steps, yet from a higher vantage point they appear continuous. There will always be a conceptual gap — “holes” even if each step is justified. When mathematicians conjecture, they invoke probabilistic heuristics about density and distribution, <strong>acknowledging the holes and try to minimize this discontinuity with estimates, bounds, and asymptotic arguments.</strong></p>
+      <p>Finally, for me, intelligence is exactly that. It is the capacity to <span class="hl"><strong>1) generalize patterns, 2) sense which abstractions are legitimate under constraints, and 3) project structure probabilistically to reduce uncertainty.</strong></span></p>
+      <p>Do you think you are intelligent?</p>
+      </div>
+      <footer class="leaf__folio">5</footer>
+    </article>
+    <article class="leaf" id="ch1-2-reply" aria-labelledby="ch1-2-reply-title">
+      <header class="leaf__head"><span>Thoughts after GEB</span><span>Chapters I–II</span></header>
+      <p class="leaf__kind">Reply to a classmate</p>
+      <h2 class="leaf__title" id="ch1-2-reply-title" tabindex="-1">On unwinnability and over-projection</h2>
+      <p class="leaf__date"><time datetime="2026-02-11">February 11, 2026</time></p>
+      <div class="leaf__body">
+      <p>Hey, I like how you summarized this. But I do have some questions. When you say that the MU puzzle is “unwinnable,” do you think the impossibility is the real point — or is it the <em>method</em> of discovering impossibility? If someone keeps generating strings forever, I mean, they are still in the system correctly. But if you use modulus to look for an invariant, you could step out and analyze the system itself.</p>
+      <p>And with the p-q system, once we recognize that \(p\) and \(q\) encode \(+\) and \(=\), what prevents us from over-projecting this intuition back into formal grammar? Where do you think this interpretation stops and illegal assumptions begin? And finally, how do you think intelligent beings know when they’ve crossed “boundaries?”</p>
+      </div>
+      <footer class="leaf__folio">6</footer>
+    </article>
+    <article class="leaf" id="ch3-4" aria-labelledby="ch3-4-title">
+      <header class="leaf__head"><span>Thoughts after GEB</span><span>Chapters III–IV</span></header>
+      <p class="leaf__kind">Post</p>
+      <h2 class="leaf__title" id="ch3-4-title" tabindex="-1">What is truth, and can we approach it without our own assumptions killing it?</h2>
+      <p class="leaf__date"><time datetime="2026-02-18">February 18, 2026</time></p>
+      <div class="leaf__body">
+      <p>The reinterpretation of \(q\) from “equals” to “greater than or equal to,” with the change of axioms and theories, should have been more unsettling than it first appeared. I mean, the same strings and rules, yet the system moves from incoherent to coherent with a different isomorphism. Thus, it shows how Hofstadter says consistency was always a property of the isomorphism/interpretation rather than of the system itself. If you also think about it, as he mentions internal consistency and external (to the world) consistency: the thing on the other end of that bridge, arithmetic or geometry or whatever external structure we are projecting onto, is itself a formal system with its own undefined terms and its own isomorphisms waiting to be shifted.</p>
+      <p>Non-Euclidean geometry also shows this. The parallel postulate did not fail because someone found a counterexample. Bolyai and Lobachevsky simply built a consistent system where it could not hold, or in other words, changed one interpretation into a different, meaningful one. In spherical geometry, “line” becomes great circles and two lines always meet, so the postulate does not fail — because the undefined term it quantieis over transformed. What read as a previous truth about one interpretation of one set of undefined terms, invisible as an interpretation until someone actually changed it.</p>
+      <figure class="fig" style="--w: 78%">
+        <img src="assets/figures/geb/ch34-fig1-completeness.jpg" width="824" height="615" alt="Figure 18 from GEB: white branching theorems rooted in axioms on the left and black branching negations of theorems on the right, set among unreachable truths and unreachable falsehoods within the well-formed formulas" loading="lazy" decoding="async">
+        <figcaption>Figure 1. Figure 18 in the GEB book. Shows how theorems and their “anti-theorems” are placed in domains of spaces that have unreachable truths and falsehoods. If I had to change this drawing, I would have more explicitly placed the meanings of infinity of the theorem branches and the truths/falsehoods — every part is an infinite structure, but seems discrete when looking as an observer, like in Euclid’s proof.</figcaption>
+      </figure>
+      <p>Completeness is where this shows more seriously. Widening the isomorphism of \(q\) to “greater than or equal to” buys coherence at the cost of precision. It feels way more loose, and truths — the intended structure becomes unreachable by the system’s derivations. Push the isomorphism outward to accommodate new theorems, and you lose grip probably somewhere else. Gödel formalized why this cannot be resolved: any system rich enough to encode arithmetic will contain statements true in the intended interpretation that its own derivations cannot reach—as we see in Figure 1.</p>
+      <figure class="fig" style="--w: 46%">
+        <img src="assets/figures/geb/ch34-fig2-figure-figure.jpg" width="400" height="578" alt="Scott E. Kim’s Figure-Figure Figure: interlocking black and white shapes in which both colors form figures" loading="lazy" decoding="async">
+        <figcaption>Figure 2. Figure-Figure figure, a demonstration of recursive systems, how the positive space and negative space are both coherent, with no “ground.” <span class="fig__credit">Drawing by Scott E. Kim, from GEB.</span></figcaption>
+      </figure>
+      <p>Also, in the Figure-Figure image of Figure 2, both the white and black regions resolve into recognizable forms, but you can not hold both simultaneously — while attention inhibits one reading the other is not background but rather invisible, just absent from perception. Under one isomorphism, certain theorems are reachable; under another, different ones are, and there is no position outside all isomorphisms from which everything is visible at once.</p>
+      <p>Similarly, a recursively enumerable set accumulates theorems under a fixed procedure, but the complement or negation (non-theorems) cannot be certified — you can confirm membership if an element belongs, but non-membership if it does not, because the enumeration never terminates in a way that makes absence legible. Unprovable statements are thus out of the list and cannot be recursive; the list’s failure to contain them never registers as a fact about them. <strong>The black box</strong> of all worlds works this way: we enumerate the truths reachable under our current isomorphisms and language without ever seeing the boundary of what we are missing, because that boundary is <em>not a string of the system we are using to look.</em></p>
+      <p>Have you ever heard of SHAP? Well, SHAP is a method in machine learning to explain the output of any model by looking at the contribution of each feature. Anyways, the Shapley decomposition</p>
+      <div class="math">\[f(x) = \phi_0 + \sum_{i=1}^{n} \phi_i\]</div>
+      <p>guarantees exact reconstruction — nothing lost between explanation and output, the prediction fully tiled, figure and ground perfectly complementing each other in Hofstadter’s sense (like Escher’s interlocking birds and fish). But the \(\phi_i\)’s are grounded in a baseline \(\phi_0\) chosen from outside the model, and different baselines produce attributions that each satisfy every axiom, each reconstruct the output exactly, and each assign numerically different and sometimes opposite values to the same features. The consistency of the decomposition survives every baseline choice, while the truth of every individual feature shifts with it. And see, its is the isomorphism problem again, the \(q\) reinterpretation restated. You can reconstruct the prediction <strong>from within any consistent baseline,</strong> but the model’s <strong>interior is what you projected the cooperative game onto,</strong> and the projection is coherent without being accessible. In easier words, we took a mathematical framework — a cooperative game — and laid it over the model from the outside, and it fits neatly, but a neat fit is not the same as actually seeing what is in there.</p>
+      <p>Differently, LIME drops this pretense of exactness and does the same limit more plainly. Its local surrogate \(g \approx f\) near \(x_0\) is recursively enumerable in structure: it can tell you what seems true close to the input you gave it, but it has no way of flagging where it starts being wrong. Thus, the complement is opaque in exactly the way the complement of an r.e. set is recursive or not. LIME just keeps listing what looks locally consistent, with no mechanism for seeing its own edge.</p>
+      <p>So <em>can we approach <strong>truth without preassumptions?</strong></em> To approach anything formally requires a language, and a language is already an isomorphism, already a commitment to what counts as a valid string and derivation. It already is an implicit interpretation of undefined terms. In my opinion, every attempt to formalize the approach to truth becomes one more formal system subject to the same incompleteness. We are always basically listing.</p>
+      <p>Maybe the black box doesn’t contain a true axiom — it just recedes into the next system every time an isomorphism reaches it, <strong>but reaching is all we have.</strong></p>
+      </div>
+      <footer class="leaf__folio">7</footer>
+    </article>
+    <article class="leaf" id="ch3-4-reply" aria-labelledby="ch3-4-reply-title">
+      <header class="leaf__head"><span>Thoughts after GEB</span><span>Chapters III–IV</span></header>
+      <p class="leaf__kind">Reply to a classmate</p>
+      <h2 class="leaf__title" id="ch3-4-reply-title" tabindex="-1">Does meaning originate purely outside the system?</h2>
+      <p class="leaf__date"><time datetime="2026-02-18">February 18, 2026</time></p>
+      <div class="leaf__body">
+      <p>Hello, I really like how you emphasize that meaning really emerges from interpretation rather than the symbols themselves. But I wonder, if it’s too strong to say meaning originates purely “outside” the system. In Ch 3, the system’s internal structure constrains which interpretations are even possible, like not every mapping works. The pq-system only becomes arithmetic under a preserved isomorphism. So perhaps meaning is not only shaped by human interpretation, but also by structural invariants in that formal system. Also, I see you compare this with AI. Could we ask whether certain AI architectures have constraints that act like axioms — so having interpretation before humans could even intervene?</p>
+      </div>
+      <footer class="leaf__folio">8</footer>
+    </article>
+    <article class="leaf" id="ch5-6" aria-labelledby="ch5-6-title">
+      <header class="leaf__head"><span>Thoughts after GEB</span><span>Chapters V–VI</span></header>
+      <p class="leaf__kind">Post</p>
+      <h2 class="leaf__title" id="ch5-6-title" tabindex="-1">Whether You Are Intelligent or Not, You Are Not Right Nor Wrong — I Don’t Know.</h2>
+      <p class="leaf__date"><time datetime="2026-02-25">February 25, 2026</time></p>
+      <div class="leaf__body">
+      <p>After reading Ch5 and 6, I keep thinking of two systems that seem to collide and complement each other. Ch 5 shows recursions in music, electron energy-ratio functions of crystal physics, and in structures that loop back on themselves like the ‘sentence’ procedure. Ch 6 has Hofstadter’s definition of intelligence (again) in dealing with the frame message, the outer message, and the inner message. But here’s my argument.</p>
+      <p><strong>The world operates through 2 systems that</strong> deal with truth through recursions.</p>
+      <h3>System 1: Intelligent, Imperfect Recursive Isomorphisms</h3>
+      <figure class="fig" style="--w: 70%">
+        <img src="assets/figures/geb/ch56-fig1-system1.jpg" width="976" height="1355" alt="Hand-drawn diagram: the Mandelbrot set labelled Truth at the top; three columns of boxes below, each a looser copy of the one above, labelled Isomorphism 1, Iso. 2, Iso. 3 down to Iso. n, with a red arrow reading Our Brains’ Interpretation Recursions" loading="lazy" decoding="async">
+        <figcaption>Figure 1: My diagram of Intelligent, Imperfect, Recursive, Isomorphic Entities Approaching Truth, like humans.</figcaption>
+      </figure>
+      <p>Think of “Truth” as an infinite structure—something like the Mandelbrot set. You zoom in forever, and there’s always more detail, more complexity, more fractals within fractals. We may never reach the entirety of it. Before I start describing more, I assume:</p>
+      <ol class="roman"><li>Limited computational power, as with humans — we can’t remember or focus on everything.</li><li>Intelligent beings have the necessary hardware (of the brain) to 1) recognize that meaning exists in something, and 2) decode meaningful messages from that something. But, as a caveat, this decoding depends on multiple parameters — universal and distinct — like culture, language, personal experiences, niches, etc.</li></ol>
+      <p>When intelligent brains encounter Truth, they create <strong>isomorphisms</strong> (that derive from our knowledge, context, and many more parameters) — form-preserving transformations — as we’ve talked before. They select which part of the Mandelbrot set matters, which region to zoom into, which pattern to trace. That selection is our initial isomorphism (<strong>Isomorphism 1</strong>), the first depiction or inner meaning.</p>
+      <p>Then, when other intelligent beings see the initial interpretation, they don’t see the original Truth, but rather the renderings of the first ones. They create their own isomorphisms (2) filtered through their own decoding machine, context, to understand the inner meaning <strong>recursively,</strong> in which the previous inner meaning becomes the next’s outer meaning.</p>
+      <p>Third, more beings see Isomorphism 2 and generate Isomorphism 3. The pattern continues, like an infinitely expanding tree. Recursion is shown because people are essentially <em>calling themselves to understand —</em> yes, each brain is different, but the method of interpretation is iteratively applied at different levels. Intelligent entities like us (I hope) can do this because we have what Hofstadter calls “pop-push stack,” the memory structures that enable recursion itself.</p>
+      <p>But one thing — we don’t know if the final message after all the transformations — ends up closer or further away from the Truth. We don’t know.</p>
+      <h3>System 2: Unintelligent, Perfect Recursive Replications</h3>
+      <figure class="fig" style="--w: 70%">
+        <img src="assets/figures/geb/ch56-fig2-system2.jpg" width="975" height="1357" alt="Hand-drawn diagram: the Mandelbrot set labelled Truth at the top; a detection step picks regions, and every copy below is identical, labelled Replication 1, 2 down to n, with a red arrow reading Same Algorithm Recursion" loading="lazy" decoding="async">
+        <figcaption>Figure 2: My diagram of Unintelligent, Perfect, Recursive, Replicative Entities Approaching Truth.</figcaption>
+      </figure>
+      <p>Now consider the opposite: unintelligent entities. The Chinese Room test is quite similar — a machine can manipulate symbols without ever understanding or modifying.</p>
+      <p>To make this interesting, I will also have an assumption:</p>
+      <ol class="roman"><li>Infinite computational power.</li></ol>
+      <p>Using the Mandelbrot set, an unintelligent system would first run a <strong>detection algorithm</strong> that selects which part of the structure to examine. Then, instead of creating isomorphisms, it performs what I call replications/duplications.</p>
+      <p>Similarly, though, this replication function runs recursively. And because there’s no interpretation, no limit of computation, and no imperfection, the image remains identical at every iteration.</p>
+      <h3>Paradox?</h3>
+      <p><strong>Intelligent systems</strong> create meaning through interpretation, but each isomorphism introduces imperfection. We’re <em>trying</em> to reach Truth, yet every recursive call might take us further from it—or closer.</p>
+      <p><strong>Unintelligent systems</strong> preserve information perfectly through replication, but they never understand it. Truth may be exact here.</p>
+      <p>Neither system is “right.” Neither is “wrong.”</p>
+      <p>Like Hofstadter’s DNA as an exotic isomorphism, you might not get back to the original entity. But we have traveled through every isomorphism, every interpretation, every replication that tried to capture it. In my opinion, this is the closest we can get.</p>
+      </div>
+      <footer class="leaf__folio">9</footer>
+    </article>
+    <article class="leaf" id="ch5-6-reply" aria-labelledby="ch5-6-reply-title">
+      <header class="leaf__head"><span>Thoughts after GEB</span><span>Chapters V–VI</span></header>
+      <p class="leaf__kind">Reply to a classmate</p>
+      <h2 class="leaf__title" id="ch5-6-reply-title" tabindex="-1">Recursion as principle, and Hofstadter’s law</h2>
+      <p class="leaf__date"><time datetime="2026-02-25">February 25, 2026</time></p>
+      <div class="leaf__body">
+      <p>Hey, I get what you’re saying. The book has some ideas that made me stop and think more than a normal chapter would. The dialogue overall makes you feel recursion — is one point I have to agree with. You loop back to the same idea from slightly different angles and fields.</p>
+      <p>What makes Ch 5 interesting is changing the frame of recursion from a procedure to a principle. Hofstadter says it’s a pattern that governs even in cognition. Honestly, while I could mechanically explain what recursion is, for others to understand it, you have to experience the pattern — like see the Fibonacci sequence. Or, as a child, we already internalized recursive grammatical rules long before we could even articulate them.</p>
+      <p>But I do have some questions. If interpretation is recursive — if we reinterpret our own interpretations — does it “help” get to the meaning we “want” to find? When we generate isomorphisms of something “real,” how do we know what is preserved versus what is lost? Is preservation of structure enough to claim preservation of meaning?</p>
+      <p>Also, Hofstadter’s law is funny. But if you think again, it shows how self-references destabilize prediction. I mean, the law applies to itself, which means any attempt to correct for it reintroduces the same miscalculation.</p>
+      <p>Finally, is intelligence fundamentally recursive, or is recursion just a feature of symbolic systems? If intelligence requires a meta-level, then does any system capable of self-reference count as intelligent? I love GEB, but it’s making my brain explode.</p>
+      </div>
+      <footer class="leaf__folio">10</footer>
+    </article>
+    <article class="leaf" id="ch5-6-follow-up" aria-labelledby="ch5-6-follow-up-title">
+      <header class="leaf__head"><span>Thoughts after GEB</span><span>Chapters V–VI</span></header>
+      <p class="leaf__kind">Follow-up to my post</p>
+      <h2 class="leaf__title" id="ch5-6-follow-up-title" tabindex="-1">Clarifying what I mean by Truth</h2>
+      <p class="leaf__date"><time datetime="2026-03-03">March 3, 2026</time></p>
+      <div class="leaf__body">
+      <p>Thank you all for your opinions. Just one thing to make clear: I do not know if Truth is a fixed figure or a point of reference like the definition of “utopia.” I’m sure Truth is like the wave-particle duality: it could be a definite point, but also a point to where we can minimize our error (def of limit).</p>
+      <p>For the isomorphisms, I do not believe people purposely distort the truth; I assume that while they try to maximize every detail or parts of truth, they simply can not due to our computational limitations. So, in that sense, each step could be considered to be a method of understanding. However, seeing the entire process of learning, in my opinion, can not be seen as the total Truth itself. While very controversial, I believe Truth is a defined answer we must try to reach. The process to reach it is what I like to call Life.</p>
+      </div>
+      <footer class="leaf__folio">11</footer>
+    </article>
+    <article class="leaf" id="ch7-8" aria-labelledby="ch7-8-title">
+      <header class="leaf__head"><span>Thoughts after GEB</span><span>Chapters VII–VIII</span></header>
+      <p class="leaf__kind">Post</p>
+      <h2 class="leaf__title" id="ch7-8-title" tabindex="-1">Intelligence as a dangerous accelerator, and the nature of proof</h2>
+      <p class="leaf__date"><time datetime="2026-03-15">March 15, 2026</time></p>
+      <div class="leaf__body">
+      <p>In Ch7, 8 made me realize that intelligence acts like a dangerous accelerator in formal systems. In propositional calculus, \(\langle P \lor \neg P \rangle\) is derivable within the rules, but the moment we see it, we try to leap to \(\langle Q \lor \neg Q \rangle\) and then \(\forall X\,(X \lor \neg X)\), a generalization the system never authorized. In TNT as well, the specification \((\forall a : P(a) \Rightarrow P(b))\) and generalization \((P(a) \Rightarrow \forall a : P(a))\) are rules where a single misapplication to a bound variable could make the entire system become corrupt or falsify everything (“spreads like a cancer”). We slide across these restrictions because the meaning feels right even when the syntax is broken. A mechanical enumerator listing theorems \(t_1, t_2, t_3, \dots\) from a r.e. set never makes this mistake, but it also never notices contradictions. When Euclid’s 5th postulate resisted derivation for over two thousand years, it was not a computational algorithm that asked what would happen if the postulate were false but constructed hyperbolic geometry as an alternative. Again, that required stepping outside the system entirely, and the capacity to get out, to do math-mathematics, is what Hofstadter really emphasizes in every chapter. I wonder if making theorems with conditionals or “fantasy” is possible for AI or prediction models, starting from pushing an assumption, then popping by utilizing the rules of the system creatively.</p>
+      <p>But what I want to press on is the nature of <strong>proof</strong> itself. Godel showed that for any sufficiently rich consistent system <em>F</em>, there exist statements <em>G</em> with <em>\(F \nvdash G\)</em> and <em>\(F \nvdash \neg G\).</em> This means that no matter how many layers we build on top of our formal systems, from Peano Arithmetic to ZFC to type theories, there will always be truths we cannot reach from within. I loved Hofstadter’s metaphor of delivering a delicate egg. You wrap it in padding, then more padding, then a box around the padding, and you keep reinforcing because you care about what is inside. Every new axiom system, every consistency proof, every model-theoretic argument is another layer. But somewhere you know that something beyond your anticipation could shatter all of it, and no amount of finite reinforcement changes that. Your proof may have stemmed even from your faith too!</p>
+      <p>What makes us intelligent is that we build the layers anyway, knowing this. Consider what happens in math. Euclid proved that there are infinitely many primes by assuming finitely many \(p_1, p_2, \dots, p_n\), constructing \(N = p_1 p_2 \cdots p_n + 1\), and showing \(N\) must have a prime factor outside the list. From a formal standpoint, this is just a sequence of steps in number theory, and the conclusion was implicit in the axioms of arithmetic before Euclid ever wrote it down. The same is true for the proof that \(\sqrt{2} \notin \mathbb{Q}\): assume \(\sqrt{2} = a/b\) in lowest terms, derive that both \(a\) and \(b\) must be even, and reach a contradiction. Or take Cantor’s diagonal argument showing \(|\mathbb{N}| &lt; |\mathbb{R}|\): construct a real number that differs from the \(n\)-th listed real in its \(n\)-th decimal place, and the supposed bijection fails. Each of these is, at the level of strings, no different from a machine printing \(S0 = 1\), \(S(S0) = 2\), \(S(S(S0)) = 3\), \(\dots\) forever.</p>
+      <p>And yet we experience these proofs as something completely different from enumeration. We perceive structure, inevitability revealed through the path of reasoning, and we call arguments like Euclid’s or Cantor’s <em>beautiful</em> (or for me, ig) even though beauty is formally meaningless. Nothing really new was created, so why does it feel like something was?</p>
+      <p>I think this is the central point. Do you remember the Imprudence-Prudence argument? Prudence sees a theorem and wants the meaning, the leap, the insight that connects it to everything else. Imprudence insists that all we are doing is applying rules to strings. And Imprudence is formally correct: a proof <em>is</em> a derivation, the output was always determined by the axioms, and we are just uncovering what was probably already there. But the distinction between proof and derivation is medium. Intelligence here <strong>is not a property but a medium —</strong> like the defined variables using the quantifiers in TNT. It is because we process strings through meaning rather than syntax alone that arguments feel like understanding rather than a simple <em>verification.</em> Everyone wants to prove something, and what makes that desire feel so profoundly different from mechanical listing is precisely that we are the kind of beings who will never be able to guarantee our proofs are final, who know the egg can always break, and who find the proofs beautiful anyway. That contradiction between building and knowing you cannot finish building is probably the whole reason we reason at all.</p>
+      <p>TL;DR: if you can understand the TNT statement below I made, you do not need to read what I wrote above.</p>
+      <figure class="fig" style="--w: 100%">
+        <img src="assets/figures/geb/ch78-tnt-statement.png" width="1470" height="898" alt="Typeset statement: let B be the set of all beings, I the intelligent beings, P a proof operator over a consistent formal system F, and beta a predicate for beauty. For every b in B there exists i in I that acknowledges that F proving P to the n of A for every n does not imply that P to the n of A is true, and yet beta of P to the n of A equals 1 even when F does not prove Con(F)." loading="lazy" decoding="async">
+      </figure>
+      <p>Well, the answer is:</p>
+      <p>For every being in the world, there exists an intelligent being who recognizes that the infinite recursive reinforcement of a proof \(P(P(P(\cdots(A)\cdots)))\) built on top of an initial axiom can never guarantee truth, since by Gödel’s second incompleteness theorem no sufficiently rich consistent system can prove its own consistency. The layers of proof grow without bound, and yet the foundation remains <strong>permanently</strong> vulnerable (could be false). And still, the intelligent being finds the structure beautiful.</p>
+      </div>
+      <footer class="leaf__folio">12</footer>
+    </article>
+    <article class="leaf" id="ch7-8-reply" aria-labelledby="ch7-8-reply-title">
+      <header class="leaf__head"><span>Thoughts after GEB</span><span>Chapters VII–VIII</span></header>
+      <p class="leaf__kind">Reply to a classmate</p>
+      <h2 class="leaf__title" id="ch7-8-reply-title" tabindex="-1">Achilles, the Tortoise, and whether we are Chinese Rooms</h2>
+      <p class="leaf__date"><time datetime="2026-03-15">March 15, 2026</time></p>
+      <div class="leaf__body">
+      <p>I like the Achilles-Tortoise dialogue because it shows that logic cannot ultimately force acceptance. Even if a rule is perfectly valid, the Tortoise can always ask for another premise, exposing that reasoning really depends on someone agreeing to the rule in the first place. The distinction b/t following rules and understanding meaning is why formal systems feel mechanical.</p>
+      <p>However, Ch 7 and 8 complicate this. In TNT systems, Hofstadter shows that once a formal system is set up, a mechanical procedure could in principle enumerate its theorems indefinitely (assuming they are all true). I mean, if reasoning were purely mechanical, then humans should behave like such an enumerator—simply applying rules and producing the next legal string. Instead, we constantly step out of the system and recognize patterns — even though the formal system would require us to derive each instance separately.</p>
+      <p>This raises a question about your AI comparison. If humans also rely heavily on pattern recognition and inference beyond explicit rules, how different are we from systems that generate outputs based on patterns in data? <strong>I believe</strong> humans are some sort of Chinese Room test, just that we have so many more <em>types of data</em> (visual, emotions, etc.) that we can make multiple different isomorphisms to one. Chapters 7 and 8 suggest that the real difference might not be “meaning” versus “pattern,” but our ability to change between levels while also reflecting on it from the outside. If that meta-level reflection is what defines understanding, could sufficiently advanced AI ever develop something similar?</p>
+      </div>
+      <footer class="leaf__folio">13</footer>
+    </article>
+
+    <article class="leaf leaf--end" id="end" aria-labelledby="end-title">
+      <header class="leaf__head"><span>Thoughts after GEB</span><span>Notes</span></header>
+      <h2 class="leaf__title" id="end-title" tabindex="-1">About these pages</h2>
+      <div class="leaf__body">
+      <p>I wrote these posts for the course’s online discussion board between February 4 and March 15, 2026. The dates are the days I posted them.</p>
+      <p>The figures are my own, except Figure 18 of <em>Gödel, Escher, Bach</em> and Scott E. Kim’s Figure-Figure Figure, which I took from the book to discuss them.</p>
+      </div>
+      <p class="end__links"><a class="cover__btn" href="index.html">Back to the website <span aria-hidden="true">→</span></a><a class="cover__link" href="#cover">Back to the cover</a></p>
+      <footer class="leaf__folio">14</footer>
+    </article>
+    </div>
+
+    <nav class="book-nav" aria-label="Pages">
+      <div class="book-nav__inner">
+        <button class="book-nav__btn" type="button" data-step="-1" aria-label="Previous page"><span aria-hidden="true">←</span><span class="book-nav__word">Previous</span></button>
+        <div class="book-nav__mid">
+          <a class="book-nav__toc" href="#contents">Contents</a>
+          <span class="book-nav__count">1 / 14</span>
+        </div>
+        <button class="book-nav__btn" type="button" data-step="1" aria-label="Next page"><span class="book-nav__word">Next</span><span aria-hidden="true">→</span></button>
+      </div>
+      <p class="visually-hidden" aria-live="polite" id="book-status"></p>
+    </nav>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <p class="footer__lead">Prospective PhD student in robotics, Fall 2027. Always happy to talk about robots.</p>
+          <a class="footer__email" href="mailto:dchun4748@gmail.com">dchun4748@gmail.com</a>
+        </div>
+        <ul class="footer__links">
+          <li><a href="mailto:dchun4748@gmail.com">dchun4748@gmail.com</a></li>
+          <li><a href="assets/CV_DawitChun.pdf" target="_blank" rel="noopener">CV (PDF) <span class="footer__arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/da-dawit" target="_blank" rel="noopener">GitHub <span class="footer__arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://orcid.org/0009-0002-4563-363X" target="_blank" rel="noopener">ORCID <span class="footer__arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="story.html">My Story</a></li>
+          <li><span>Taejae University, Seoul</span></li>
+        </ul>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Dawit Chun</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
