@@ -34,7 +34,7 @@
   function show(i) {
     leaves.forEach((l, k) => l.classList.toggle('is-current', k === i));
     cur = i;
-    count.textContent = `${i + 1} / ${leaves.length}`;
+    if (count) count.textContent = `${i + 1} / ${leaves.length}`;
     prevBtn.disabled = i === 0;
     nextBtn.disabled = i === leaves.length - 1;
     status.textContent = `Page ${i + 1} of ${leaves.length}: ${titleOf(leaves[i])}`;

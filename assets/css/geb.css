@@ -52,27 +52,6 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
 
 .leaf [tabindex="-1"]:focus { outline: none; }
 
-.leaf__head {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: clamp(28px, 5vw, 48px);
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--hair);
-  font-family: var(--mono);
-  font-size: .72rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.leaf__kind {
-  margin: 0 0 10px;
-  font-family: var(--mono);
-  font-size: .78rem;
-  color: var(--accent-ink);
-}
-
 .leaf__title {
   font-family: var(--serif);
   font-weight: 500;
@@ -91,8 +70,8 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
 
 .leaf__date {
   margin: 12px 0 0;
-  font-family: var(--mono);
-  font-size: .8rem;
+  font-family: var(--sans);
+  font-size: .9rem;
   color: var(--muted);
 }
 
@@ -130,7 +109,7 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
   white-space: nowrap;
 }
 
-.leaf__body .hl { color: var(--accent-ink); }
+.leaf__body .hl { color: inherit; }
 
 /* display math: stays on the page, scrolls sideways on a narrow screen */
 .leaf__body .katex-display,
@@ -171,8 +150,8 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
 .leaf__folio {
   margin-top: clamp(32px, 5vw, 48px);
   text-align: center;
-  font-family: var(--mono);
-  font-size: .8rem;
+  font-family: var(--serif);
+  font-size: .95rem;
   color: var(--muted);
 }
 
@@ -185,15 +164,6 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
   flex-direction: column;
   justify-content: center;
   padding-block: clamp(48px, 9vw, 104px);
-}
-
-.cover__kicker {
-  margin: 0 0 18px;
-  font-family: var(--mono);
-  font-size: .8rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
 }
 
 .cover__title {
@@ -212,8 +182,8 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
 
 .cover__meta {
   margin: 6px 0 0;
-  font-family: var(--mono);
-  font-size: .8rem;
+  font-family: var(--sans);
+  font-size: .95rem;
   color: var(--muted);
 }
 
@@ -261,13 +231,6 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
   text-underline-offset: 3px;
 }
 
-.cover__hint {
-  margin: 18px 0 0;
-  font-family: var(--sans);
-  font-size: .82rem;
-  color: var(--muted);
-}
-
 /* Contents
    ========================================================================== */
 
@@ -293,7 +256,7 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
 
 .toc a {
   display: grid;
-  grid-template-columns: 5.6em minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 12px;
   padding: 7px 0;
@@ -301,20 +264,15 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
 }
 .toc a:hover .toc__title { text-decoration: underline; text-underline-offset: 3px; }
 
-.toc__kind,
 .toc__page {
-  font-family: var(--mono);
-  font-size: .76rem;
+  font-family: var(--serif);
+  font-size: .95rem;
   color: var(--muted);
 }
 .toc__title {
   font-family: var(--serif);
   font-size: 1.04rem;
   line-height: 1.4;
-}
-
-@media (max-width: 640px) {
-  .toc a { grid-template-columns: 3.9em minmax(0, 1fr) auto; gap: 10px; }
 }
 
 /* Page navigation
@@ -363,12 +321,8 @@ html:not(.js) .book-nav { display: none; }
 .book-nav__toc:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .book-nav__mid {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  font-family: var(--mono);
-  font-size: .8rem;
-  color: var(--muted);
+  font-family: var(--sans);
+  font-size: .9rem;
 }
 .book-nav__toc { color: var(--ink-2); text-underline-offset: 3px; padding: 12px 0; }
 
@@ -410,7 +364,7 @@ html:not(.js) .book-nav { display: none; }
    ========================================================================== */
 
 @media print {
-  .site-header, .site-footer, .book-nav, .skip-link, .cover__actions, .cover__hint, .end__links { display: none !important; }
+  .site-header, .site-footer, .book-nav, .skip-link, .cover__actions, .end__links { display: none !important; }
   .geb { background: #fff; padding: 0; }
   .book { box-shadow: none; max-width: none; }
   .book::before { display: none; }
