@@ -1,5 +1,7 @@
-/* Thoughts after GEB: a book you turn page by page.
-   Loaded after style.css, only on geb.html. */
+/* Thoughts after GEB: a book with fixed pages that turn.
+   Loaded after style.css, only on geb.html.
+   Without JavaScript the articles below simply stack; with it, geb.js lays
+   them out on fixed pages (two facing pages on a wide screen, one on a phone). */
 
 .visually-hidden {
   position: absolute !important;
@@ -11,45 +13,10 @@
   border: 0;
 }
 
-.geb {
-  --page-w: 780px;
-  background: var(--surface);
-  padding-top: clamp(16px, 4vw, 48px);
-}
-
-/* The book and its pages
+/* Shared article type (used both stacked and on pages)
    ========================================================================== */
 
-.book {
-  position: relative;
-  max-width: var(--page-w);
-  margin: 0 auto;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(20, 22, 26, .06), 0 14px 40px rgba(20, 22, 26, .08);
-}
-
-/* a soft fold along the spine */
-.book::before,
-.flip__sheet::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 26px;
-  background: linear-gradient(to right, rgba(20, 22, 26, .07), rgba(20, 22, 26, 0));
-  pointer-events: none;
-  z-index: 1;
-}
-
-.leaf {
-  position: relative;
-  padding: clamp(26px, 5vw, 64px) clamp(22px, 7vw, 84px) clamp(22px, 4vw, 40px);
-  background: #fff;
-  color: var(--ink);
-}
-
-.js .leaf:not(.is-current) { display: none; }
-html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
-
+.leaf { color: var(--ink); }
 .leaf [tabindex="-1"]:focus { outline: none; }
 
 .leaf__title {
@@ -60,12 +27,10 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
   letter-spacing: -.012em;
   text-wrap: balance;
 }
-
 .leaf__title span {
   font-size: .62em;
   font-weight: 400;
   color: var(--muted);
-  white-space: nowrap;
 }
 
 .leaf__date {
@@ -81,9 +46,7 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
   font-size: clamp(1.07rem, 1rem + .25vw, 1.17rem);
   line-height: 1.72;
 }
-
 .leaf__body p { margin: 0 0 1.05em; }
-
 .leaf__body h3 {
   margin: 2em 0 .8em;
   font-family: var(--serif);
@@ -91,15 +54,8 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
   font-size: 1.3em;
   line-height: 1.25;
 }
-
-.leaf__body ol.roman {
-  margin: 0 0 1.05em;
-  padding-left: 2.2em;
-  list-style: lower-roman;
-}
+.leaf__body ol.roman { margin: 0 0 1.05em; padding-left: 2.2em; list-style: lower-roman; }
 .leaf__body ol.roman li { margin-bottom: .35em; padding-left: .2em; }
-.leaf__body ol.roman li::marker { font-family: var(--serif); }
-
 .leaf__body code {
   font-family: var(--mono);
   font-size: .82em;
@@ -108,31 +64,14 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
   border-radius: 3px;
   white-space: nowrap;
 }
-
 .leaf__body .hl { color: inherit; }
-
-/* display math: stays on the page, scrolls sideways on a narrow screen */
 .leaf__body .katex-display,
-.leaf__body .math {
-  margin: .9em 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 2px 0;
-}
+.leaf__body .math { margin: .9em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .leaf__body .math .katex-display { margin: 0; }
 .leaf__body .katex { font-size: 1.05em; }
 
-.fig {
-  margin: 2em auto 2.2em;
-  max-width: var(--w, 70%);
-}
-.fig img {
-  width: 100%;
-  height: auto;
-  margin: 0 auto;
-  border: 1px solid var(--hair);
-  background: #fff;
-}
+.fig { margin: 2em auto 2.2em; max-width: var(--w, 70%); }
+.fig img { width: 100%; height: auto; margin: 0 auto; border: 1px solid var(--hair); background: #fff; }
 .fig figcaption {
   margin-top: 12px;
   font-family: var(--sans);
@@ -142,30 +81,6 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
 }
 .fig__credit { color: var(--muted); }
 
-@media (max-width: 640px) {
-  .fig { max-width: 100%; }
-  .fig[style*="--w: 46"] { max-width: 72%; }
-}
-
-.leaf__folio {
-  margin-top: clamp(32px, 5vw, 48px);
-  text-align: center;
-  font-family: var(--serif);
-  font-size: .95rem;
-  color: var(--muted);
-}
-
-/* Cover
-   ========================================================================== */
-
-.leaf--cover {
-  min-height: min(78vh, 760px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: clamp(48px, 9vw, 104px);
-}
-
 .cover__title {
   font-family: var(--serif);
   font-weight: 500;
@@ -173,20 +88,8 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
   line-height: 1.04;
   letter-spacing: -.02em;
 }
-
-.cover__author {
-  margin: 22px 0 0;
-  font-family: var(--serif);
-  font-size: 1.3rem;
-}
-
-.cover__meta {
-  margin: 6px 0 0;
-  font-family: var(--sans);
-  font-size: .95rem;
-  color: var(--muted);
-}
-
+.cover__author { margin: 22px 0 0; font-family: var(--serif); font-size: 1.3rem; }
+.cover__meta { margin: 6px 0 0; font-family: var(--sans); font-size: .95rem; color: var(--muted); }
 .cover__note {
   max-width: 34em;
   margin-top: clamp(28px, 5vw, 44px);
@@ -198,7 +101,6 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
   color: var(--ink-2);
 }
 .cover__note p { margin: 0 0 .8em; }
-
 .cover__actions,
 .end__links {
   display: flex;
@@ -207,7 +109,6 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
   gap: 14px 22px;
   margin: clamp(22px, 4vw, 34px) 0 0;
 }
-
 .cover__btn {
   display: inline-flex;
   align-items: center;
@@ -223,37 +124,14 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
   text-decoration: none;
 }
 .cover__btn:hover { background: #000; }
+.cover__link { font-family: var(--sans); font-size: .95rem; color: var(--ink-2); text-underline-offset: 3px; }
 
-.cover__link {
-  font-family: var(--sans);
-  font-size: .95rem;
-  color: var(--ink-2);
-  text-underline-offset: 3px;
-}
-
-/* Contents
-   ========================================================================== */
-
-.toc,
-.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc, .toc ol { list-style: none; margin: 0; padding: 0; }
 .toc { margin-top: clamp(22px, 4vw, 34px); }
-
 .toc__part { padding: 18px 0 14px; border-top: 1px solid var(--hair); }
 .toc__part:first-child { border-top: 0; padding-top: 4px; }
-
-.toc__name {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 1.15rem;
-}
-.toc__chapters {
-  margin: 2px 0 8px;
-  font-family: var(--sans);
-  font-size: .84rem;
-  color: var(--muted);
-}
-
+.toc__name { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 1.15rem; }
+.toc__chapters { margin: 2px 0 8px; font-family: var(--sans); font-size: .84rem; color: var(--muted); }
 .toc a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -263,50 +141,213 @@ html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
   text-decoration: none;
 }
 .toc a:hover .toc__title { text-decoration: underline; text-underline-offset: 3px; }
+.toc__title { font-family: var(--serif); font-size: 1.04rem; line-height: 1.4; }
+.toc__page { min-width: 2.2em; text-align: right; font-family: var(--serif); font-size: .95rem; color: var(--muted); }
 
-.toc__page {
+/* Without JavaScript: the articles stack on one long sheet
+   ========================================================================== */
+
+html:not(.js) .geb { background: var(--surface); padding: 32px 0; }
+html:not(.js) .book { max-width: 780px; margin: 0 auto; background: #fff; }
+html:not(.js) .leaf { padding: 48px clamp(22px, 7vw, 84px); }
+html:not(.js) .leaf + .leaf { border-top: 1px solid var(--hair); }
+html:not(.js) .toc__page,
+html:not(.js) .reader,
+html:not(.js) .book-nav { display: none; }
+
+/* With JavaScript: the book fills the screen under the header
+   ========================================================================== */
+
+.js .book { display: none; }
+
+.js .geb {
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--header-h));
+  min-height: 480px;
+  background: var(--surface);
+}
+
+.reader {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.spread {
+  position: relative;
+  width: var(--sw, 0);
+  height: var(--ph, 0);
+  perspective: 2800px;
+}
+
+.slot {
+  position: absolute;
+  top: 0;
+  width: var(--pw);
+  height: var(--ph);
+}
+.slot--left { left: 0; }
+.slot--right { left: var(--rx, 0); }
+.reader.is-single .slot--left { display: none; }
+
+/* one page */
+.page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(20, 22, 26, .06), 0 16px 40px rgba(20, 22, 26, .09);
+}
+.page--blank { display: none; }
+
+/* the fold along the spine */
+.page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  pointer-events: none;
+}
+.page--right::after { left: 0; background: linear-gradient(to right, rgba(20, 22, 26, .09), rgba(20, 22, 26, 0)); }
+.page--left::after { right: 0; background: linear-gradient(to left, rgba(20, 22, 26, .09), rgba(20, 22, 26, 0)); }
+.reader.is-single .page--right::after { width: 18px; }
+
+.page__clip {
+  position: absolute;
+  top: var(--pt);
+  left: var(--px);
+  width: var(--cw);
+  height: var(--ch);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.page__folio {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--pb) * .38);
+  text-align: center;
   font-family: var(--serif);
-  font-size: .95rem;
+  font-size: .9rem;
   color: var(--muted);
 }
-.toc__title {
-  font-family: var(--serif);
-  font-size: 1.04rem;
-  line-height: 1.4;
+
+/* the text of one article, flowed into page-sized columns */
+.flow {
+  width: var(--cw);
+  height: var(--ch);
+  column-width: var(--cw);
+  column-gap: var(--gap);
+  column-fill: auto;
+  font-size: var(--fs);
 }
 
-/* Page navigation
+.flow .leaf__title { font-size: 1.7em; line-height: 1.15; break-after: avoid; }
+.flow .leaf__date { margin: .6em 0 0; font-size: .8em; break-after: avoid; }
+.flow .leaf__body { margin-top: 1.5em; font-size: 1em; line-height: 1.6; }
+.flow .leaf__body p { margin: 0 0 .8em; orphans: 2; widows: 2; }
+.flow .leaf__body h3 { margin: 1.4em 0 .6em; font-size: 1.2em; break-after: avoid; }
+.flow .leaf__body ol.roman { margin-bottom: .8em; }
+.flow .leaf__body .katex-display,
+.flow .leaf__body .math { margin: .6em 0; break-inside: avoid; }
+
+.flow .fig { max-width: none; margin: 1em 0 1.2em; break-inside: avoid; }
+.flow .fig img { width: min(100%, calc(var(--ch) * .46 * var(--ar))); aspect-ratio: var(--ar); height: auto; }
+.flow .fig figcaption { margin-top: .6em; font-size: .78em; line-height: 1.45; }
+
+.flow .toc { margin-top: 1.2em; }
+.flow .toc__part { padding: .8em 0 .6em; border-top: 0; border-bottom: 1px solid var(--hair); break-inside: avoid; }
+.flow .toc__part:last-child { border-bottom: 0; }
+.flow .toc__name { font-size: 1.05em; }
+.flow .toc__chapters { font-size: .78em; margin-bottom: .3em; }
+.flow .toc a { padding: .3em 0; }
+.flow .toc__title { font-size: .96em; }
+.flow .toc__page { font-size: .9em; }
+
+.flow .end__links,
+.flow .cover__actions { margin-top: 1.4em; }
+
+/* the cover sits on one page, centred */
+.flow--cover {
+  column-width: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.flow--cover .cover__title { font-size: 2.5em; }
+.flow--cover .cover__author { margin-top: .9em; font-size: 1.2em; }
+.flow--cover .cover__meta { font-size: .85em; }
+.flow--cover .cover__note { margin-top: 1.6em; padding-top: 1.1em; font-size: .95em; }
+
+/* hidden copy used to measure how many pages each article needs */
+.measure {
+  position: absolute;
+  left: -100000px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* the page in the middle of turning */
+.turn {
+  position: absolute;
+  top: 0;
+  width: var(--pw);
+  height: var(--ph);
+  transform-style: preserve-3d;
+  z-index: 5;
+  will-change: transform;
+}
+.turn__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.turn__face--back { transform: rotateY(180deg); }
+.turn__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+}
+.turn__face--front .turn__shade { background: linear-gradient(to left, rgba(20, 22, 26, .28), rgba(20, 22, 26, .04)); }
+.turn__face--back .turn__shade { background: linear-gradient(to right, rgba(20, 22, 26, .28), rgba(20, 22, 26, .04)); }
+.turn--back .turn__face--front .turn__shade { background: linear-gradient(to right, rgba(20, 22, 26, .28), rgba(20, 22, 26, .04)); }
+.turn--back .turn__face--back .turn__shade { background: linear-gradient(to left, rgba(20, 22, 26, .28), rgba(20, 22, 26, .04)); }
+
+/* Page buttons
    ========================================================================== */
 
 .book-nav {
-  position: sticky;
-  bottom: 0;
-  z-index: 46;
-  margin-top: clamp(16px, 3vw, 28px);
+  flex: none;
   background: rgba(255, 255, 255, .95);
-  -webkit-backdrop-filter: saturate(160%) blur(10px);
-  backdrop-filter: saturate(160%) blur(10px);
   border-top: 1px solid var(--hair);
 }
-html:not(.js) .book-nav { display: none; }
-
 .book-nav__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  max-width: var(--page-w);
+  max-width: 1100px;
   margin: 0 auto;
   padding: 8px clamp(12px, 3vw, 20px) calc(8px + env(safe-area-inset-bottom, 0px));
 }
-
 .book-nav__btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   min-height: 44px;
   min-width: 44px;
-  justify-content: center;
   padding: 0 16px;
   border: 1px solid var(--hair-2);
   border-radius: var(--radius);
@@ -319,11 +360,7 @@ html:not(.js) .book-nav { display: none; }
 .book-nav__btn:disabled { opacity: .35; cursor: default; }
 .book-nav__btn:focus-visible,
 .book-nav__toc:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-.book-nav__mid {
-  font-family: var(--sans);
-  font-size: .9rem;
-}
+.book-nav__mid { font-family: var(--sans); font-size: .9rem; }
 .book-nav__toc { color: var(--ink-2); text-underline-offset: 3px; padding: 12px 0; }
 
 @media (max-width: 420px) {
@@ -331,44 +368,12 @@ html:not(.js) .book-nav { display: none; }
   .book-nav__btn { padding: 0 14px; font-size: 1.1rem; }
 }
 
-/* The turning page
-   ========================================================================== */
-
-.flip {
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  pointer-events: none;
-  perspective: 2200px;
-}
-
-.flip__sheet {
-  position: absolute;
-  overflow: hidden;
-  background: #fff;
-  transform-origin: 0 50%;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  will-change: transform;
-}
-
-.flip__shade {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(to right, rgba(20, 22, 26, 0) 35%, rgba(20, 22, 26, .22));
-  opacity: 0;
-}
-
-/* Print: every page, one after another
+/* Print: the articles one after another
    ========================================================================== */
 
 @media print {
-  .site-header, .site-footer, .book-nav, .skip-link, .cover__actions, .end__links { display: none !important; }
-  .geb { background: #fff; padding: 0; }
-  .book { box-shadow: none; max-width: none; }
-  .book::before { display: none; }
-  .js .leaf:not(.is-current) { display: block; }
-  .leaf { break-after: page; padding: 0; }
-  .leaf--cover { min-height: 0; }
+  .site-header, .site-footer, .book-nav, .reader, .skip-link, .cover__actions, .end__links, .toc__page { display: none !important; }
+  .js .geb { height: auto; display: block; background: #fff; }
+  .js .book { display: block; }
+  .leaf { break-after: page; }
 }
