@@ -22,6 +22,7 @@
 
   let g = null;        // page geometry
   let templates = [];  // one flowed copy of each article
+  let figures = [];    // each article's figures, one page each
   let counts = [];     // pages per article
   let starts = [];     // first page of each article
   let pages = [];      // every page: { a: article, c: column }
@@ -85,7 +86,9 @@
     reader.classList.toggle('is-single', !g.two);
   }
 
-  function makeTemplate(article) {
+  // A flowed copy of an article. Its figures come out of the text and get
+  // pages of their own; a marker stays where each one was.
+  function makeTemplate(article, a) {
     const f = document.createElement('div');
     f.className = 'flow';
     article.classList.forEach((c) => { if (c.startsWith('leaf--')) f.classList.add(`flow--${c.slice(6)}`); });
@@ -93,7 +96,39 @@
     f.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
     f.querySelectorAll('[tabindex]').forEach((n) => n.removeAttribute('tabindex'));
     f.querySelectorAll('img[loading]').forEach((n) => n.removeAttribute('loading'));
+    figures[a] = Array.from(f.querySelectorAll('.fig')).map((fig) => {
+      const mark = document.createElement('div');
+      mark.className = 'fig-anchor';
+      fig.replaceWith(mark);
+      const box = document.createElement('div');
+      box.className = 'figpage';
+      box.appendChild(fig);
+      return box;
+    });
     return f;
+  }
+
+  // Size a figure to fill its page: as wide as the page allows, unless the
+  // picture and its caption would then be taller than the page.
+  function fitFigure(box, host) {
+    const fig = box.firstElementChild;
+    const img = fig.querySelector('img');
+    const cap = fig.querySelector('figcaption');
+    const ar = Number(img.getAttribute('width')) / Number(img.getAttribute('height'));
+    const fw = g.W - g.px;
+    const fh = g.ch;
+    box.style.height = 'auto';
+    box.style.width = `${fw}px`;
+    host.appendChild(box);
+    const capH = () => (cap ? cap.getBoundingClientRect().height + parseFloat(getComputedStyle(cap).marginTop) : 0);
+    fig.style.width = `${fw}px`;
+    let w = Math.min(fw, (fh - capH()) * ar);
+    fig.style.width = `${Math.round(Math.max(w, fw * 0.7))}px`;
+    w = Math.min(fw, (fh - capH()) * ar);
+    img.style.width = `${Math.floor(w)}px`;
+    box.remove();
+    box.style.removeProperty('height');
+    box.style.removeProperty('width');
   }
 
   // Lay every article out at the current page size and count its pages.
@@ -102,6 +137,7 @@
     host.className = 'measure';
     host.setAttribute('aria-hidden', 'true');
     reader.appendChild(host);
+    figures = [];
     templates = articles.map(makeTemplate);
     templates.forEach((t) => {
       t.querySelectorAll('.toc__page').forEach((s) => { s.textContent = '00'; });
@@ -115,13 +151,25 @@
     counts = templates.map((t) => (t.classList.contains('flow--cover')
       ? 1
       : Math.max(1, Math.round((t.scrollWidth + g.gap) / step))));
+    // the page each figure's marker landed on
+    const anchors = templates.map((t, a) => {
+      const left = t.getBoundingClientRect().left;
+      return Array.from(t.querySelectorAll('.fig-anchor')).map((m) => Math.min(counts[a] - 1,
+        Math.max(0, Math.floor((m.getBoundingClientRect().left - left + 2) / step))));
+    });
+    figures.forEach((list) => list.forEach((box) => fitFigure(box, host)));
     host.remove();
 
+    // each figure gets the page after the one where it is mentioned;
+    // the text runs on without a gap
     pages = [];
     starts = [];
     counts.forEach((n, a) => {
       starts[a] = pages.length;
-      for (let c = 0; c < n; c += 1) pages.push({ a, c });
+      for (let c = 0; c < n; c += 1) {
+        pages.push({ a, c });
+        anchors[a].forEach((at, k) => { if (at === c) pages.push({ a, c, fig: k }); });
+      }
     });
     templates.forEach((t) => t.querySelectorAll('.toc__page[data-for]').forEach((s) => {
       const a = slugs.indexOf(s.dataset.for);
@@ -137,7 +185,7 @@
   // the page that names the spread: an article that starts here, else the first page
   const mainPageOf = (v) => {
     const vis = visible(v);
-    const start = vis.find((i) => pages[i].c === 0);
+    const start = vis.find((i) => pages[i].c === 0 && pages[i].fig === undefined);
     return start === undefined ? vis[0] : start;
   };
 
@@ -151,9 +199,14 @@
     }
     const clip = document.createElement('div');
     clip.className = 'page__clip';
-    const f = templates[p.a].cloneNode(true);
-    if (p.c) f.style.transform = `translateX(${-p.c * (g.cw + g.gap)}px)`;
-    clip.appendChild(f);
+    if (p.fig !== undefined) {
+      el.classList.add('page--figure');
+      clip.appendChild(figures[p.a][p.fig].cloneNode(true));
+    } else {
+      const f = templates[p.a].cloneNode(true);
+      if (p.c) f.style.transform = `translateX(${-p.c * (g.cw + g.gap)}px)`;
+      clip.appendChild(f);
+    }
     el.appendChild(clip);
     if (p.a !== 0) {
       const n = document.createElement('div');
@@ -291,7 +344,11 @@
     applyGeometry();
     await paginate();
     let i = 0;
-    if (keep) i = starts[keep.a] + Math.min(keep.c, counts[keep.a] - 1);
+    if (keep) {
+      const c = Math.min(keep.c, counts[keep.a] - 1);
+      i = pages.findIndex((p) => p.a === keep.a && (keep.fig === undefined ? p.fig === undefined && p.c === c : p.fig === keep.fig));
+      if (i < 0) i = starts[keep.a];
+    }
     view = viewOfPage(i);
     render();
   }

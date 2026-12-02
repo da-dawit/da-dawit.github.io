@@ -259,6 +259,20 @@ html:not(.js) .book-nav { display: none; }
 .flow .leaf__body .katex-display,
 .flow .leaf__body .math { margin: .6em 0; break-inside: avoid; }
 
+/* a figure on a page of its own (the text keeps a zero-height marker) */
+.fig-anchor { height: 0; margin: 0; }
+.page--figure .page__clip { left: calc(var(--px) / 2); width: calc(var(--pw) - var(--px)); }
+.figpage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: var(--fs);
+}
+.figpage .fig { margin: 0; max-width: none; }
+.figpage .fig img { display: block; max-width: none; height: auto; margin: 0 auto; }
+.figpage .fig figcaption { margin-top: .9em; font-size: .8em; line-height: 1.5; }
+
 .flow .fig { max-width: none; margin: 1em 0 1.2em; break-inside: avoid; }
 .flow .fig img { width: min(100%, calc(var(--ch) * .46 * var(--ar))); aspect-ratio: var(--ar); height: auto; }
 .flow .fig figcaption { margin-top: .6em; font-size: .78em; line-height: 1.45; }
