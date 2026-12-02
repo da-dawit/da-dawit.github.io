@@ -161,6 +161,7 @@ html:not(.js) .book-nav { display: none; }
 .js .book { display: none; }
 
 .js .geb {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: calc(100svh - var(--header-h));
@@ -251,8 +252,8 @@ html:not(.js) .book-nav { display: none; }
 
 .flow .leaf__title { font-size: 1.7em; line-height: 1.15; break-after: avoid; }
 .flow .leaf__date { margin: .6em 0 0; font-size: .8em; break-after: avoid; }
-.flow .leaf__body { margin-top: 1.5em; font-size: 1em; line-height: 1.6; }
-.flow .leaf__body p { margin: 0 0 .8em; orphans: 2; widows: 2; }
+.flow .leaf__body { margin-top: 1.5em; font-size: 1em; line-height: 1.66; }
+.flow .leaf__body p { margin: 0 0 .9em; orphans: 2; widows: 2; }
 .flow .leaf__body h3 { margin: 1.4em 0 .6em; font-size: 1.2em; break-after: avoid; }
 .flow .leaf__body ol.roman { margin-bottom: .8em; }
 .flow .leaf__body .katex-display,
@@ -362,6 +363,39 @@ html:not(.js) .book-nav { display: none; }
 .book-nav__toc:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .book-nav__mid { font-family: var(--sans); font-size: .9rem; }
 .book-nav__toc { color: var(--ink-2); text-underline-offset: 3px; padding: 12px 0; }
+
+/* two facing pages: the buttons sit beside the book, Contents under it */
+.geb.is-spread .reader { padding: 16px 0 40px; }
+.geb.is-spread .book-nav {
+  position: absolute;
+  inset: 0;
+  background: none;
+  border: 0;
+  pointer-events: none;
+}
+.geb.is-spread .book-nav__inner { position: static; max-width: none; padding: 0; }
+.geb.is-spread .book-nav__btn {
+  position: absolute;
+  top: calc(50% - 12px);
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  pointer-events: auto;
+}
+.geb.is-spread .book-nav__btn[data-step="-1"] { left: 16px; }
+.geb.is-spread .book-nav__btn[data-step="1"] { right: 16px; }
+.geb.is-spread .book-nav__word { display: none; }
+.geb.is-spread .book-nav__mid {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+.geb.is-spread .book-nav__toc { display: inline-block; padding: 10px 8px; }
 
 @media (max-width: 420px) {
   .book-nav__word { display: none; }

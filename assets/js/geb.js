@@ -9,6 +9,7 @@
   const spreadEl = document.getElementById('spread');
   if (!source || !reader || !spreadEl) return;
 
+  const shell = reader.parentElement;
   const slotL = spreadEl.querySelector('.slot--left');
   const slotR = spreadEl.querySelector('.slot--right');
   const header = document.querySelector('.site-header');
@@ -34,31 +35,36 @@
   };
 
   // Page size from the space between the header and the page buttons.
+  // Two facing pages when each can be at least 440px wide; then the page
+  // buttons sit beside the book and the Contents link under it, so the
+  // pages get the full height. Otherwise one page with the buttons below.
+  const SIDE = 84, TOP = 16, BOTTOM = 40;
   function geometry() {
     const narrow = window.innerWidth < 700;
-    const m = narrow ? 10 : 24;
-    const aw = reader.clientWidth - 2 * m;
-    const ah = reader.clientHeight - 2 * m;
-    const two = aw >= 820 && ah >= 420;
-    let H = Math.min(ah, 920);
-    let W;
+    const sh = shell.clientHeight;
+    const spreadW = Math.min(Math.floor((shell.clientWidth - 2 * SIDE) / 2), Math.round((sh - TOP - BOTTOM) * 0.9), 700);
+    const two = !narrow && spreadW >= 440 && sh >= 460;
+    shell.classList.toggle('is-spread', two);
+    reader.classList.toggle('is-single', !two);
+    let W, H;
     if (two) {
-      W = Math.min(Math.round(H * 0.72), Math.floor(aw / 2));
-      H = Math.min(H, Math.round(W * 1.62));
-    } else if (narrow) {
-      W = aw;
+      W = spreadW;
+      H = Math.min(reader.clientHeight - TOP - BOTTOM, 940, Math.round(W * 1.42));
     } else {
-      W = Math.min(aw, Math.round(H * 0.74), 640);
+      const m = narrow ? 10 : 24;
+      const aw = reader.clientWidth - 2 * m;
+      H = Math.min(reader.clientHeight - 2 * m, 1000);
+      W = narrow ? aw : Math.min(aw, Math.round(H * 0.85), 700);
     }
-    const px = Math.round(Math.max(20, Math.min(56, W * 0.1)));
-    const pt = Math.round(Math.max(22, Math.min(60, H * 0.065)));
-    const pb = Math.round(Math.max(40, Math.min(64, H * 0.08)));
+    const px = Math.round(Math.max(20, Math.min(60, W * 0.085)));
+    const pt = Math.round(Math.max(22, Math.min(56, H * 0.06)));
+    const pb = Math.round(Math.max(40, Math.min(60, H * 0.075)));
     return {
       two, W, H, px, pt, pb,
       cw: W - 2 * px,
       ch: H - pt - pb,
       gap: 2 * px,
-      fs: Math.max(16, Math.min(17.5, W / 27)),
+      fs: Math.max(16, Math.min(18.5, W / 32)),
     };
   }
 
