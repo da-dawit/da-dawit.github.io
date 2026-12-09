@@ -244,7 +244,10 @@
   if (modals.length) {
     const clearHash = () => history.replaceState(null, '', location.pathname + location.search);
 
+    // old links (research.html#igen, used in earlier CVs) still open MU
+    const aliases = { igen: 'mu' };
     const openModal = (id) => {
+      id = aliases[id] || id;
       const d = document.getElementById(id);
       if (!d || d.tagName !== 'DIALOG') return false;
       modals.forEach((m) => { if (m.open && m !== d) m.close(); });
